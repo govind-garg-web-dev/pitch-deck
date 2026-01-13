@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarHubX - Pitch Deck 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #39ff14; /* Neon Green */
+            --accent-dim: #2eb812;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --border-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden; /* Prevent scrolling, act like a PPT */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Presentation Container */
+        #deck-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Slide Styles */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 6rem;
+            transform: translateX(50px);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: translateX(-50px);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        strong {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li::before {
+            content: "►";
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        /* Grid Layouts for specific slides */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            padding: 2rem;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background-color: rgba(57, 255, 20, 0.05);
+        }
+
+        /* Big Highlight Box */
+        .big-stat {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* Controls */
+        .controls {
+            position: absolute;
+            bottom: 2rem;
+            right: 3rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 0.5rem 1.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 2rem;
+            left: 3rem;
+            font-size: 1rem;
+            color: #666;
+            font-family: monospace;
+        }
+
+        /* Utility Helpers */
+        .text-center { text-align: center; }
+        .flex-center { display: flex; align-items: center; justify-content: center; height: 100%; flex-direction: column; }
+        .subtext { font-size: 1.8rem; color: #ccc; font-weight: 300; }
+        .mt-2 { margin-top: 2rem; }
+        .highlight-box {
+            border: 2px solid var(--accent-color);
+            padding: 1.5rem;
+            display: inline-block;
+            margin-top: 1rem;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide { padding: 2rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            p, li { font-size: 1rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 2rem; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="deck-container">
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="slide-counter" id="slideCounter">01 / 30</div>
+
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <div class="flex-center">
+                <h1>SolarHubX</h1>
+                <p class="subtext">Retail Infrastructure Investment Marketplace</p>
+                <div class="mt-2 text-center">
+                    <p>Invest in Real Energy Infrastructure in Lots</p>
+                    <p><strong>Earn 20% total returns</strong>, backed by operating cashflow assets.</p>
+                </div>
+                <div class="highlight-box mt-2">
+                    Flagship Asset Class: Solar Hub<br>
+                    <small>(Solar + EV Charging + VNM + Parking + Battery Storage)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <div class="flex-center text-center">
+                <h2>Executive Summary</h2>
+                <p style="font-size: 2.5rem; line-height: 1.4; max-width: 900px;">
+                    SolarHubX is an app that lets retail investors invest small amounts (lots) into verified energy infrastructure projects and earn annual payouts + principal return at maturity.
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <h2>The Problem</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Retail India Stuck</h3>
+                    <p>Low returns or high risk:</p>
+                    <ul>
+                        <li>FDs: 6–8% (Low)</li>
+                        <li>Mutual Funds: Uncertain</li>
+                        <li>Stocks: Volatile</li>
+                        <li>Crypto: High Risk</li>
+                        <li>Real Estate: High Ticket + Illiquid</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Inaccessible Wealth Machine</h3>
+                    <p>Infrastructure cashflow assets are out of reach:</p>
+                    <ul>
+                        <li>Solar Plants</li>
+                        <li>EV Charging Hubs</li>
+                        <li>Battery Storage</li>
+                        <li>Captive Power Projects</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <h2>The Opportunity</h2>
+            <p>India’s next decade is <strong>Energy + EV Infrastructure</strong>.</p>
+            <div class="mt-2">
+                <ul>
+                    <li>EV adoption accelerating</li>
+                    <li>Charging infra demand exploding</li>
+                    <li>Residential electricity costs rising</li>
+                    <li>Commercial power demand increasing</li>
+                    <li>Solar + storage becoming mandatory</li>
+                </ul>
+            </div>
+            <div class="highlight-box mt-2">
+                Energy infrastructure is becoming the new “rent-yield asset class.”
+            </div>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+            <h2>The Solution: Marketplace</h2>
+            <div class="grid-2">
+                <div>
+                    <p>SolarHubX = Infrastructure Investment Marketplace</p>
+                    <ul>
+                        <li>Browse verified projects</li>
+                        <li>Invest in lots (₹10,000 per lot)</li>
+                        <li>Receive yearly payouts</li>
+                        <li>Track live project performance in-app</li>
+                        <li>Diversify across multiple projects</li>
+                    </ul>
+                </div>
+                <div class="flex-center" style="border: 1px solid var(--accent-color); border-radius: 8px;">
+                    <h3>Simple. Transparent. Scalable.</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+            <h2>How It Works</h2>
+            <p>Project Listing → Lots → Annual Returns</p>
+            <div class="card mt-2">
+                <h3>Example Structure</h3>
+                <div class="grid-2">
+                    <div>
+                        <p>Project Value: <strong>₹20 Crores</strong></p>
+                        <p>Total Lots: <strong>20,000</strong></p>
+                        <p>Price per lot: <strong>₹10,000</strong></p>
+                    </div>
+                    <div>
+                        <p>Investor Options:</p>
+                        <ul>
+                            <li>1 lot = ₹10,000</li>
+                            <li>10 lots = ₹1,00,000</li>
+                            <li>100 lots = ₹10,00,000</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="slide">
+            <h2>Investor Return Product</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>The Offer</h3>
+                    <p>Return: <strong>20% Total</strong> (paid over 5 years)</p>
+                    <p>Tenure: <strong>5 years</strong></p>
+                    <p>Principal: <strong>Returned at end of Year 5</strong></p>
+                </div>
+                <div class="card">
+                    <h3>Per Lot (₹10,000) Flow</h3>
+                    <ul>
+                        <li>Year 1: ₹400</li>
+                        <li>Year 2: ₹400</li>
+                        <li>Year 3: ₹400</li>
+                        <li>Year 4: ₹400</li>
+                        <li>Year 5: ₹400 + ₹10,000 (Principal)</li>
+                    </ul>
+                    <hr style="border-color: #333; margin: 10px 0;">
+                    <p><strong>Total: ₹12,000 in 5 years</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8 -->
+        <div class="slide">
+            <h2>Return Table (Exact Figures)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lots</th>
+                        <th>Investment</th>
+                        <th>Annual Payout</th>
+                        <th>Principal Return (Yr 5)</th>
+                        <th>Total Received</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>₹10,000</td>
+                        <td>₹400/yr</td>
+                        <td>₹10,000</td>
+                        <td><strong>₹12,000</strong></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>₹50,000</td>
+                        <td>₹2,000/yr</td>
+                        <td>₹50,000</td>
+                        <td><strong>₹60,000</strong></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>₹1,00,000</td>
+                        <td>₹4,000/yr</td>
+                        <td>₹1,00,000</td>
+                        <td><strong>₹1,20,000</strong></td>
+                    </tr>
+                    <tr>
+                        <td>50</td>
+                        <td>₹5,00,000</td>
+                        <td>₹20,000/yr</td>
+                        <td>₹5,00,000</td>
+                        <td><strong>₹6,00,000</strong></td>
+                    </tr>
+                    <tr>
+                        <td>100</td>
+                        <td>₹10,00,000</td>
+                        <td>₹40,000/yr</td>
+                        <td>₹10,00,000</td>
+                        <td><strong>₹12,00,000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SLIDE 9 -->
+        <div class="slide">
+            <h2>Project Categories (2026)</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>Solar Hubs (Flagship)</strong></li>
+                        <li>EV charging parks</li>
+                        <li>Solar rooftop portfolios</li>
+                        <li>Captive solar for factories</li>
+                        <li>Battery storage projects</li>
+                        <li>Hybrid energy hubs</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Listing Criteria</h3>
+                    <ul>
+                        <li>Verified land + connectivity</li>
+                        <li>Contracted revenue streams</li>
+                        <li>Standardized reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 -->
+        <div class="slide">
+            <h2>Flagship: The Solar Hub</h2>
+            <p>Why is it the most profitable asset class?</p>
+            <div class="mt-2">
+                <p>A Solar Hub sells the same electricity to:</p>
+                <ol style="margin-left: 20px; font-size: 1.4rem; color: #ccc;">
+                    <li style="margin-bottom: 10px;">1. Homes (Stable base)</li>
+                    <li style="margin-bottom: 10px;">2. EV charging (Highest margin)</li>
+                    <li style="margin-bottom: 10px;">3. Parking customers (Extra income)</li>
+                    <li style="margin-bottom: 10px;">4. Peak-hour discharge (Battery Arbitrage)</li>
+                </ol>
+            </div>
+            <p class="mt-2"><strong>Result:</strong> Supports high investor returns.</p>
+        </div>
+
+        <!-- SLIDE 11 -->
+        <div class="slide">
+            <h2>Example: Project 001 (Noida)</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="big-stat">4.5 MW</div>
+                    <div class="stat-label">Solar Capacity</div>
+                </div>
+                <div>
+                    <ul>
+                        <li><strong>Structure:</strong> Steel elevated carport</li>
+                        <li><strong>Parking:</strong> 1500+ slots</li>
+                        <li><strong>EV Infra:</strong> 10 DC Fast Chargers</li>
+                        <li><strong>Storage:</strong> BESS included</li>
+                        <li><strong>Revenue:</strong> VNM + EV + Parking</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="mt-2" style="font-size: 1rem; color: #888;">This is the reference model to scale across India.</p>
+        </div>
+
+        <!-- SLIDE 12 -->
+        <div class="slide">
+            <h2>Energy Output Calculation</h2>
+            <div class="card">
+                <h3>Noida Hub Specs</h3>
+                <p>Plant Size: 4.5 MW | CUF: 18% | Bifacial Gain: +10%</p>
+                <hr style="border-color: #444; margin: 20px 0;">
+                <p>Base Generation: 4.5 × 8760 × 0.18 = 7,095,600 units</p>
+                <p>+ Bifacial Boost (10%)</p>
+                <h3 style="color: var(--accent-color); margin-top: 10px;">Total: 7,805,160 units/year</h3>
+                <p><em>This is the inventory sold into 3 streams.</em></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 13 -->
+        <div class="slide">
+            <h2>Revenue Stream Split</h2>
+            <p>Conservative Energy Usage Allocation:</p>
+            <div style="margin-top: 2rem;">
+                <p><strong>VNM / Group Net Metering (60%)</strong></p>
+                <div style="width: 100%; background: #222; height: 10px; margin-bottom: 1rem;"><div style="width: 60%; background: var(--accent-color); height: 100%;"></div></div>
+                <p style="font-size: 1rem; margin-bottom: 1.5rem;">4,683,096 Units</p>
+
+                <p><strong>EV Charging (30%)</strong></p>
+                <div style="width: 100%; background: #222; height: 10px; margin-bottom: 1rem;"><div style="width: 30%; background: var(--accent-color); height: 100%;"></div></div>
+                <p style="font-size: 1rem; margin-bottom: 1.5rem;">2,341,548 Units</p>
+
+                <p><strong>Buffer / Losses (10%)</strong></p>
+                <div style="width: 100%; background: #222; height: 10px; margin-bottom: 1rem;"><div style="width: 10%; background: #555; height: 100%;"></div></div>
+                <p style="font-size: 1rem;">780,516 Units</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 14 -->
+        <div class="slide">
+            <h2>Stream A: VNM Revenue</h2>
+            <div class="flex-center">
+                <h3>Group Net Metering</h3>
+                <div class="grid-2 mt-2" style="text-align: center;">
+                    <div>
+                        <p class="subtext">Volume</p>
+                        <p class="big-stat" style="font-size: 3rem;">4.68 M</p>
+                        <p>Units</p>
+                    </div>
+                    <div>
+                        <p class="subtext">Price</p>
+                        <p class="big-stat" style="font-size: 3rem;">₹6.50</p>
+                        <p>Per Unit</p>
+                    </div>
+                </div>
+                <div class="highlight-box mt-2">
+                    Revenue: ₹3.04 Cr / Year
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15 -->
+        <div class="slide">
+            <h2>Stream B: EV Charging Revenue</h2>
+            <div class="flex-center">
+                <h3>EV Charging Infrastructure</h3>
+                <div class="grid-2 mt-2" style="text-align: center;">
+                    <div>
+                        <p class="subtext">Volume</p>
+                        <p class="big-stat" style="font-size: 3rem;">2.34 M</p>
+                        <p>Units</p>
+                    </div>
+                    <div>
+                        <p class="subtext">Price</p>
+                        <p class="big-stat" style="font-size: 3rem;">₹16.00</p>
+                        <p>Per Unit</p>
+                    </div>
+                </div>
+                <div class="highlight-box mt-2">
+                    Revenue: ₹3.75 Cr / Year
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16 -->
+        <div class="slide">
+            <h2>Stream C: Parking & Add-ons</h2>
+            <div class="card">
+                <h3>Calculations</h3>
+                <ul>
+                    <li>Paid cars/day: <strong>600</strong></li>
+                    <li>Avg fee: <strong>₹70/day</strong></li>
+                    <li>Operational days: <strong>330</strong></li>
+                </ul>
+                <p class="mt-2">Parking Revenue: ₹1.386 Cr</p>
+                <p>Add-ons (Kiosk/Wash): + ₹0.30 Cr</p>
+                <h3 style="color: var(--accent-color); border-top: 1px solid #444; padding-top: 10px; margin-top: 10px;">Total: ₹1.69 Cr / Year</h3>
+            </div>
+        </div>
+
+        <!-- SLIDE 17 -->
+        <div class="slide">
+            <h2>Total Project Revenue (Base Case)</h2>
+            <table style="font-size: 1.5rem;">
+                <thead>
+                    <tr>
+                        <th>Revenue Stream</th>
+                        <th style="text-align: right;">Annual Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>VNM Sales</td>
+                        <td style="text-align: right;">₹3.04 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>EV Charging</td>
+                        <td style="text-align: right;">₹3.75 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Parking + Add-ons</td>
+                        <td style="text-align: right;">₹1.69 Cr</td>
+                    </tr>
+                    <tr style="border-top: 2px solid var(--accent-color);">
+                        <td><strong>TOTAL</strong></td>
+                        <td style="text-align: right;"><strong>₹8.48 Cr/year</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SLIDE 18 -->
+        <div class="slide">
+            <h2>Operating Costs (OPEX)</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li>Solar O&M + Cleaning: ₹30L</li>
+                        <li>Security + Manpower: ₹45L</li>
+                        <li>Charger AMC + Maintenance: ₹35L</li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li>Insurance + Compliance: ₹20L</li>
+                        <li>Tech Ops + Monitoring: ₹25L</li>
+                        <li>Repair Reserve: ₹25L</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box mt-2" style="width: 100%; text-align: center;">
+                Total OPEX = ₹1.80 Cr / Year
+            </div>
+        </div>
+
+        <!-- SLIDE 19 -->
+        <div class="slide">
+            <h2>Project EBITDA / Cashflow</h2>
+            <div class="flex-center">
+                <p style="font-size: 2rem;">Revenue: <span style="color:#fff;">₹8.48 Cr</span></p>
+                <p style="font-size: 2rem;">OPEX: <span style="color:#ff3939;">(₹1.80 Cr)</span></p>
+                <div style="height: 2px; width: 200px; background: var(--accent-color); margin: 20px 0;"></div>
+                <div class="big-stat">₹6.68 Cr</div>
+                <div class="stat-label">Annual EBITDA</div>
+                <p class="mt-2"><strong>78.7% Margin</strong></p>
+                <p style="font-size: 1rem; color: #888;">Funds investor payouts + reserves</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 20 -->
+        <div class="slide">
+            <h2>Can we support Investor Returns?</h2>
+            <div class="card">
+                <h3>The Math</h3>
+                <p>Project Value: <strong>₹20 Cr</strong></p>
+                <p>Total Investor Interest (20%): <strong>₹4 Cr</strong></p>
+                <p>Annual Payout Required: <strong>₹0.80 Cr/year</strong></p>
+                <hr style="border-color: #444; margin: 15px 0;">
+                <p>Available EBITDA: <strong>₹6.68 Cr</strong></p>
+                <p>Payout Coverage Ratio: <strong>8.35x</strong></p>
+                <h3 style="color: var(--accent-color); margin-top: 15px;">Surplus: ₹5.88 Cr / Year</h3>
+                <p style="font-size: 1rem; margin-top: 10px;">Massive surplus used for: Principal reserves, Battery replacement, Company profit.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 21 -->
+        <div class="slide">
+            <h2>Principal Return Plan (Year 5)</h2>
+            <p>Target: Return ₹20 Cr to investors.</p>
+            <div class="grid-2 mt-2">
+                <div class="card">
+                    <h3>1. Reserve Fund</h3>
+                    <p>Accumulated from annual surplus cashflows.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Refinancing</h3>
+                    <p>Debt takeout in Year 4/5 based on stable cashflow history.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Asset Sale</h3>
+                    <p>Sale to institutional buyers (Infrastructure Funds).</p>
+                </div>
+                <div class="card">
+                    <h3>4. Reinvestment</h3>
+                    <p>Investors roll principal into new projects.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 22 -->
+        <div class="slide">
+            <h2>Why SolarHubX Wins (The Moat)</h2>
+            <p>Not just a listing app. An Infra Exchange.</p>
+            <ul class="mt-2">
+                <li>Standardized Project Underwriting</li>
+                <li>Live Performance Reporting (Trust Engine)</li>
+                <li>Multi-stream Cashflow (Stable + High Margin)</li>
+                <li>Secondary Liquidity (Future)</li>
+                <li>AI Energy Optimization Layer</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 23 -->
+        <div class="slide">
+            <h2>Business Model</h2>
+            <p>Marketplace + Manager Revenue Streams</p>
+            <div class="grid-2 mt-2">
+                <div>
+                    <h3>One-Time</h3>
+                    <ul>
+                        <li>Listing Fee</li>
+                        <li>Fundraise Success Fee</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Recurring</h3>
+                    <ul>
+                        <li>Annual Asset Management Fee</li>
+                        <li>Resale Transaction Fee (Future)</li>
+                        <li>Performance Fee (Optional)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 24 -->
+        <div class="slide">
+            <h2>Platform Unit Economics</h2>
+            <div class="card">
+                <h3>Example: Single ₹20 Cr Project</h3>
+                <p>Listing Fee: <strong>₹30L</strong></p>
+                <p>Success Fee (2%): <strong>₹40L</strong></p>
+                <p>Management Fee (1.5%): <strong>₹30L/year</strong></p>
+                <hr style="border-color: #444; margin: 15px 0;">
+                <p><strong>Revenue Year 1: ₹1.00 Cr</strong></p>
+                <p><strong>Recurring: ₹30L / year</strong></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 25 -->
+        <div class="slide">
+            <h2>Scale Projections</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>10 Projects</h3>
+                    <p>Value: ₹200 Cr</p>
+                    <p style="color: var(--accent-color);">Rev Year 1: ₹10 Cr</p>
+                    <p>Recurring: ₹3 Cr/yr</p>
+                </div>
+                <div class="card">
+                    <h3>50 Projects</h3>
+                    <p>Value: ₹1000 Cr</p>
+                    <p style="color: var(--accent-color);">Rev Year 1: ₹50 Cr</p>
+                    <p>Recurring: ₹15 Cr/yr</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 26 -->
+        <div class="slide">
+            <h2>App Features (MVP)</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Investor</h3>
+                    <ul>
+                        <li>Project Marketplace</li>
+                        <li>Buy Lots</li>
+                        <li>Yearly Payout Tracker</li>
+                        <li>Live Performance Dashboard</li>
+                        <li>Reinvest Button</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Owner & Admin</h3>
+                    <ul>
+                        <li>Doc Upload & Verification</li>
+                        <li>Milestone Updates</li>
+                        <li>KYC / Compliance</li>
+                        <li>Payout Processing Engine</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 27 -->
+        <div class="slide">
+            <h2>The Trust Engine</h2>
+            <p class="subtext">Non-Negotiable Transparency</p>
+            <div class="grid-2 mt-2" style="grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                <div class="card text-center">Solar Gen (Daily)</div>
+                <div class="card text-center">Charger Utilization</div>
+                <div class="card text-center">Revenue Reports</div>
+                <div class="card text-center">Downtime Logs</div>
+                <div class="card text-center">Maintenance Logs</div>
+                <div class="card text-center">Audit Snapshots</div>
+            </div>
+            <div class="mt-2 text-center"><strong>Trust is the Product.</strong></div>
+        </div>
+
+        <!-- SLIDE 28 -->
+        <div class="slide">
+            <h2>Go-To-Market Strategy</h2>
+            <div class="card mt-2">
+                <p><strong>Phase 1: Flagship Launch</strong><br>Launch Project 001 (Noida) to build brand trust and showcase reporting.</p>
+                <hr style="border-color: #333; margin: 10px 0;">
+                <p><strong>Phase 2: Developer Onboarding</strong><br>Become the "Capital Partner" for 3rd party developers.</p>
+                <hr style="border-color: #333; margin: 10px 0;">
+                <p><strong>Phase 3: Liquidity Market</strong><br>Enable resale of lots. Retention skyrockets.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 29 -->
+        <div class="slide">
+            <h2>Risk Management</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Risk</th>
+                        <th>Mitigation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Policy Approvals</td>
+                        <td>Strict project verification before listing</td>
+                    </tr>
+                    <tr>
+                        <td>Demand Fluctuation</td>
+                        <td>Anchor contracts (Fleet/VNM)</td>
+                    </tr>
+                    <tr>
+                        <td>Equipment Issues</td>
+                        <td>Comprehensive Insurance + AMC</td>
+                    </tr>
+                    <tr>
+                        <td>Cashflow Gaps</td>
+                        <td>Reserve Fund + Diversified Streams</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SLIDE 30 -->
+        <div class="slide">
+            <div class="flex-center text-center">
+                <h1>SolarHubX</h1>
+                <p class="subtext">India’s Retail Infrastructure Investment Marketplace</p>
+                <div class="highlight-box mt-2">
+                    Lots + Annual Returns + Real Asset Cashflow + Full Transparency
+                </div>
+                <p class="mt-2" style="font-style: italic; color: var(--accent-color);">
+                    “SolarHubX lets anyone invest ₹10,000 into real energy infrastructure and earn 20% returns — backed by operating cashflow assets.”
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="btn" onclick="prevSlide()">Prev</button>
+        <button class="btn" onclick="nextSlide()">Next</button>
+        <button class="btn" onclick="toggleFullScreen()">[ ]</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const totalSlides = slides.length;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update Progress Bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Update Counter
+            slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Touch Navigation (Simple Swipe)
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) prevSlide();
+        }
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>
